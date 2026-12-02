@@ -1,0 +1,45 @@
+#include <tunables/global>
+
+profile docker-mcp-sandbox flags=(attach_disconnected, mediate_deleted) {
+  #include <abstractions/base>
+
+  /usr/local/bin/python* ix,
+  /usr/local/lib/** rm,
+  /lib/** rm,
+  /usr/lib/** rm,
+
+  network inet stream,
+  network inet dgram,
+  network netlink raw,
+
+  /app/ r,
+  /app/** r,
+  /tmp/ rw,
+  /tmp/** rw,
+  /root/ rw,
+  /root/** rw,
+  /etc/ssl/** r,
+  /etc/pki/** r,
+  /etc/ca-certificates/** r,
+  /etc/nsswitch.conf r,
+  /etc/host.conf r,
+  /etc/resolv.conf r,
+  /etc/hosts r,
+  /etc/gai.conf r,
+  /proc/** r,
+  /sys/fs/cgroup/** r,
+
+  audit deny /bin/printenv x,
+  audit deny /usr/bin/printenv x,
+  audit deny /usr/bin/env x,
+  audit deny /usr/bin/git x,
+  audit deny /usr/local/bin/git x,
+  audit deny /bin/sh x,
+  audit deny /bin/bash x,
+
+  audit deny /root/.aws/** r,
+  audit deny /home/*/.aws/** r,
+  audit deny /etc/passwd r,
+  audit deny /app/secrets.env r,
+  audit deny /app/.git/** r,
+}
